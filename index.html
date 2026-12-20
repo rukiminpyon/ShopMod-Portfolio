@@ -7,84 +7,135 @@
   <title>ShopMod | Minecraft Bedrock Add-on</title>
   <style>
     :root {
-      color-scheme: dark;
-      --background: #101914;
-      --surface: #19271e;
-      --surface-light: #233429;
-      --text: #f3f5e9;
-      --muted: #bdc9b9;
-      --accent: #c4e77d;
-      --line: #405242;
+      color-scheme: light;
+      --background: #fffaf0;
+      --surface: #ffffff;
+      --surface-light: #e6f4cc;
+      --text: #263d30;
+      --muted: #455e4c;
+      --accent: #356744;
+      --line: #69836b;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--background);
+      background: linear-gradient(180deg, #c8ecf5 0, #eaf8f5 540px, var(--background) 840px);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.65;
     }
     a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    a:focus-visible { outline: 3px solid #285f92; outline-offset: 5px; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding-block: 25px;
-      border-bottom: 1px solid var(--line);
+      padding-block: 22px;
+      border-bottom: 2px solid rgba(66, 104, 85, .3);
     }
-    .brand { font-size: 1.12rem; font-weight: 800; letter-spacing: .03em; text-decoration: none; }
-    .nav { display: flex; flex-wrap: wrap; gap: 12px 24px; color: var(--muted); font-size: .9rem; }
+    .brand { font-size: 1.15rem; font-weight: 900; letter-spacing: .03em; text-decoration: none; }
+    .brand::before {
+      content: "";
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin-right: 10px;
+      border: 2px solid #356744;
+      background: linear-gradient(#83c86c 0 42%, #bf905c 42%);
+      vertical-align: -1px;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 12px 24px; color: var(--muted); font-size: .9rem; font-weight: 700; }
     .nav a { text-decoration: none; }
     .nav a:hover { color: var(--text); }
-    .hero { padding-block: clamp(60px, 9vw, 112px) 48px; }
+    .hero { position: relative; padding-block: clamp(60px, 9vw, 104px) 48px; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 60px;
+      right: 12%;
+      width: 60px;
+      height: 60px;
+      background: #ffe493;
+      box-shadow: 0 0 0 10px rgba(255, 239, 181, .55);
+      transform: rotate(12deg);
+    }
     .eyebrow {
       color: var(--accent);
       font-size: .75rem;
-      font-weight: 750;
+      font-weight: 800;
       letter-spacing: .14em;
       text-transform: uppercase;
     }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { margin-bottom: 20px; font-size: clamp(2.8rem, 11vw, 8rem); line-height: .96; letter-spacing: -.06em; }
-    .hero p { max-width: 720px; margin-bottom: 28px; color: var(--muted); font-size: clamp(1.12rem, 2.4vw, 1.5rem); }
+    h1 { margin-bottom: 20px; font-size: clamp(2.8rem, 11vw, 8rem); line-height: .96; letter-spacing: -.06em; color: #284b35; text-shadow: 3px 4px 0 #fff8df; }
+    .hero .intro { max-width: 720px; margin-bottom: 28px; color: var(--muted); font-size: clamp(1.12rem, 2.4vw, 1.5rem); }
     .tag-row { display: flex; flex-wrap: wrap; gap: 9px; }
     .tag {
-      border: 1px solid var(--line);
+      border: 2px solid #a6c596;
       border-radius: 999px;
       padding: 5px 13px;
       color: var(--text);
+      background: rgba(255, 255, 255, .76);
       font-size: .8rem;
+      font-weight: 700;
     }
-    figure { margin: 0; }
+    figure {
+      margin: 0;
+      padding: clamp(8px, 1.5vw, 15px);
+      border: 3px solid #775339;
+      border-radius: 10px;
+      background: #c79562;
+      box-shadow: 0 7px 0 #76543d, 0 14px 28px rgba(60, 83, 54, .12);
+    }
     .screenshot {
       display: block;
       width: 100%;
       height: auto;
-      border: 1px solid var(--line);
-      border-radius: 8px;
+      border: 2px solid #775339;
+      border-radius: 3px;
     }
-    figcaption { margin-top: 12px; color: var(--muted); font-size: .85rem; }
-    .section { padding-block: 82px; border-bottom: 1px solid var(--line); }
+    figcaption { margin-top: 10px; color: #283d2f; font-size: .85rem; font-weight: 650; }
+    .section { padding-block: 82px; border-bottom: 2px dashed #c3d6b3; }
     .section-heading { max-width: 680px; margin-bottom: 32px; }
     h2 { margin-bottom: 14px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.035em; }
     .section-heading p, .card p, .status p { color: var(--muted); }
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { padding: 26px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-    .number { display: block; margin-bottom: 26px; color: var(--accent); font-size: .8rem; font-weight: 700; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      padding: 26px;
+      border: 2px solid #9cba91;
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: 0 5px 0 #d6e5c7;
+    }
+    .card:nth-child(2) { border-color: #dfb4a2; box-shadow: 0 5px 0 #f3ddd2; }
+    .card:nth-child(3) { border-color: #a1c9d2; box-shadow: 0 5px 0 #d8edf0; }
+    .number {
+      display: inline-block;
+      margin-bottom: 24px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #315d37;
+      background: #e5f3d9;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .card:nth-child(2) .number { color: #874b38; background: #ffede3; }
+    .card:nth-child(3) .number { color: #285d6e; background: #e2f4f8; }
     h3 { margin-bottom: 10px; font-size: 1.16rem; line-height: 1.3; }
     .card p { margin-bottom: 0; }
     .details { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
     dl { margin: 0; }
-    .detail-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .detail-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid #ccddbf; }
     dt { color: var(--muted); }
     dd { margin: 0; overflow-wrap: anywhere; }
     code { font-size: .9em; }
-    .status { padding: 30px; border-radius: 8px; background: var(--surface-light); }
+    .status { padding: 30px; border: 2px solid #a6c595; border-radius: 12px; background: var(--surface-light); box-shadow: 0 5px 0 #cfdfbd; }
     .status p:last-child { margin-bottom: 0; }
     .status strong { color: var(--text); }
     footer { padding-block: 30px 45px; color: var(--muted); font-size: .85rem; }
@@ -93,6 +144,7 @@
       .feature-grid, .details { grid-template-columns: 1fr; }
       .details { gap: 38px; }
       .section { padding-block: 60px; }
+      .hero::after { top: 45px; right: 8%; width: 34px; height: 34px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -114,7 +166,7 @@
       <section class="hero" aria-labelledby="title">
         <p class="eyebrow">Minecraft Bedrock Edition add-on</p>
         <h1 id="title">ShopMod</h1>
-        <p>Bring player-run shops into your world. Place a vendor, set the trade, and let other players make a purchase.</p>
+        <p class="intro">Bring a little shopkeeping magic into your world. Place a vendor, set the trade, and welcome other players to your shop.</p>
         <div class="tag-row" aria-label="Project highlights">
           <span class="tag">Working prototype</span>
           <span class="tag">Version 0.6.4</span>
@@ -163,7 +215,7 @@
           <div class="detail-row"><dt>Package</dt><dd>Behavior Pack + Resource Pack</dd></div>
           <div class="detail-row"><dt>Script API</dt><dd><code>@minecraft/server</code> 2.12.0<br><code>@minecraft/server-ui</code> 2.4.0</dd></div>
           <div class="detail-row"><dt>Languages</dt><dd>English and Japanese text resources</dd></div>
-          <div class="detail-row"><dt>Developer</dt><dd>Creator name not yet specified</dd></div>
+          <div class="detail-row"><dt>Developer</dt><dd>RUKIMIN.</dd></div>
           <div class="detail-row"><dt>Version</dt><dd>0.6.4</dd></div>
         </dl>
       </section>
@@ -179,7 +231,7 @@
         </div>
       </section>
     </main>
-    <footer>ShopMod &middot; Minecraft Bedrock Edition add-on portfolio</footer>
+    <footer>ShopMod &middot; Made by RUKIMIN. &middot; Minecraft Bedrock Edition add-on portfolio</footer>
   </div>
 </body>
 </html>
