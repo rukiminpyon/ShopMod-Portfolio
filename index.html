@@ -21,14 +21,14 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: linear-gradient(180deg, #c8ecf5 0, #eaf8f5 540px, var(--background) 840px);
+      background: linear-gradient(180deg, #cceef2 0, #e9f7ee 600px, var(--background) 950px);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.65;
     }
     a { color: inherit; }
     a:focus-visible { outline: 3px solid #285f92; outline-offset: 5px; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
     .header {
       display: flex;
       align-items: center;
@@ -51,19 +51,15 @@
     .nav { display: flex; flex-wrap: wrap; gap: 12px 24px; color: var(--muted); font-size: .9rem; font-weight: 700; }
     .nav a { text-decoration: none; }
     .nav a:hover { color: var(--text); }
-    .hero { position: relative; padding-block: clamp(60px, 9vw, 104px) 48px; }
-    .hero::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      top: 60px;
-      right: 12%;
-      width: 60px;
-      height: 60px;
-      background: #ffe493;
-      box-shadow: 0 0 0 10px rgba(255, 239, 181, .55);
-      transform: rotate(12deg);
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr);
+      align-items: center;
+      gap: 24px;
+      padding-block: clamp(55px, 8vw, 98px) 48px;
     }
+    .hero-art { display: block; width: min(100%, 380px); margin-inline: auto; }
+    .hero-copy { min-width: 0; }
     .eyebrow {
       color: var(--accent);
       font-size: .75rem;
@@ -74,6 +70,22 @@
     h1, h2, h3, p { margin-top: 0; }
     h1 { margin-bottom: 20px; font-size: clamp(2.8rem, 11vw, 8rem); line-height: .96; letter-spacing: -.06em; color: #284b35; text-shadow: 3px 4px 0 #fff8df; }
     .hero .intro { max-width: 720px; margin-bottom: 28px; color: var(--muted); font-size: clamp(1.12rem, 2.4vw, 1.5rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      border: 2px solid #315c3d;
+      border-radius: 9px;
+      background: #315c3d;
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+      box-shadow: 0 4px 0 #203f2a;
+    }
+    .button:hover { background: #426d4b; }
+    .button svg { width: 15px; height: 15px; }
     .tag-row { display: flex; flex-wrap: wrap; gap: 9px; }
     .tag {
       border: 2px solid #a6c596;
@@ -127,6 +139,18 @@
     }
     .card:nth-child(2) .number { color: #874b38; background: #ffede3; }
     .card:nth-child(3) .number { color: #285d6e; background: #e2f4f8; }
+    .feature-icon {
+      display: block;
+      width: 58px;
+      height: 58px;
+      margin-bottom: 18px;
+      padding: 10px;
+      border-radius: 14px;
+      background: #eaf5df;
+      color: #315d37;
+    }
+    .card:nth-child(2) .feature-icon { background: #fff0e5; color: #97563d; }
+    .card:nth-child(3) .feature-icon { background: #e5f4f6; color: #32697a; }
     h3 { margin-bottom: 10px; font-size: 1.16rem; line-height: 1.3; }
     .card p { margin-bottom: 0; }
     .details { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
@@ -138,13 +162,41 @@
     .status { padding: 30px; border: 2px solid #a6c595; border-radius: 12px; background: var(--surface-light); box-shadow: 0 5px 0 #cfdfbd; }
     .status p:last-child { margin-bottom: 0; }
     .status strong { color: var(--text); }
+    .media-grid, .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .media-card {
+      overflow: hidden;
+      border: 2px solid #ceddc5;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 7px 0 #e4ecdb;
+    }
+    .video-frame { position: relative; background: #19271e; }
+    video { display: block; width: 100%; aspect-ratio: 1920 / 1064; background: #19271e; object-fit: contain; }
+    .media-copy { padding: 22px 24px 24px; }
+    .media-copy p { margin-bottom: 0; color: var(--muted); }
+    .media-label {
+      display: inline-block;
+      margin-bottom: 9px;
+      color: #436e4b;
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .media-copy a { color: #315c3d; font-weight: 700; }
+    .gallery-card { padding: 9px; border: 2px solid #d5dfcb; border-radius: 13px; background: #fff; box-shadow: 0 5px 0 #e9eddf; }
+    .gallery-card img { display: block; width: 100%; height: auto; border-radius: 6px; }
+    .gallery-card figcaption { margin: 0; padding: 14px 10px 8px; color: var(--muted); font-weight: 500; }
+    .gallery-card strong { display: block; color: var(--text); font-size: 1rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     footer { padding-block: 30px 45px; color: var(--muted); font-size: .85rem; }
     @media (max-width: 720px) {
       .header { align-items: flex-start; flex-direction: column; }
-      .feature-grid, .details { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { width: min(68%, 280px); order: -1; }
+      .feature-grid, .details, .media-grid, .gallery-grid { grid-template-columns: 1fr; }
       .details { gap: 38px; }
       .section { padding-block: 60px; }
-      .hero::after { top: 45px; right: 8%; width: 34px; height: 34px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -156,7 +208,9 @@
     <header class="header">
       <a class="brand" href="#top">SHOPMOD</a>
       <nav class="nav" aria-label="Page navigation">
+        <a href="#videos">Watch</a>
         <a href="#features">Features</a>
+        <a href="#gallery">Gallery</a>
         <a href="#details">Project details</a>
         <a href="#status">Development status</a>
       </nav>
@@ -164,20 +218,75 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="title">
-        <p class="eyebrow">Minecraft Bedrock Edition add-on</p>
-        <h1 id="title">ShopMod</h1>
-        <p class="intro">Bring a little shopkeeping magic into your world. Place a vendor, set the trade, and welcome other players to your shop.</p>
-        <div class="tag-row" aria-label="Project highlights">
-          <span class="tag">Working prototype</span>
-          <span class="tag">Version 0.6.4</span>
-          <span class="tag">English &amp; Japanese</span>
+        <div class="hero-copy">
+          <p class="eyebrow">A Minecraft Bedrock Edition add-on by RUKIMIN.</p>
+          <h1 id="title">ShopMod</h1>
+          <p class="intro">A little shop, a world of possibilities. Set up a vendor and bring player-to-player trading to life.</p>
+          <div class="hero-actions">
+            <a class="button" href="#videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg> Watch ShopMod in action</a>
+          </div>
+          <div class="tag-row" aria-label="Project highlights">
+            <span class="tag">Working prototype</span>
+            <span class="tag">Version 0.6.4</span>
+            <span class="tag">English &amp; Japanese</span>
+          </div>
         </div>
+        <svg class="hero-art" viewBox="0 0 360 310" role="img" aria-label="A cheerful block-style shop illustration">
+          <circle cx="181" cy="151" r="141" fill="#dff2d2"/>
+          <path d="M62 258h242" stroke="#9cbd8f" stroke-width="8" stroke-linecap="round"/>
+          <path d="M99 117h164v140H99z" fill="#fff7df" stroke="#385d40" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M86 117l21-49h146l22 49z" fill="#df8f82" stroke="#385d40" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M112 68h24l-10 49h-30zM184 68h-25l-4 49h34zM209 68h24l16 49h-30z" fill="#fff1d7"/>
+          <path d="M87 117h188v14c0 11-9 19-20 19s-20-8-20-19c0 11-9 19-20 19s-20-8-20-19c0 11-9 19-20 19s-20-8-20-19c0 11-9 19-20 19s-20-8-20-19c0 11-9 19-20 19s-20-8-20-19z" fill="#f3c1a8" stroke="#385d40" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M123 157h114v72H123z" fill="#b9e3df" stroke="#385d40" stroke-width="6"/>
+          <path d="M163 157h34v72h-34z" fill="#f6dbb2"/>
+          <path d="M114 228h132v30H114z" fill="#c39268" stroke="#385d40" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M180 169l15 15-15 17-15-17z" fill="#73c5a5" stroke="#385d40" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M54 82h20M64 72v20M294 172h20M304 162v20" stroke="#d7a85a" stroke-width="6" stroke-linecap="round"/>
+          <path d="M66 204h10v10H66zM287 76h9v9h-9z" fill="#e69f88"/>
+        </svg>
       </section>
 
       <figure>
         <img class="screenshot" src="ShopMod_01_Overview.png" width="2333" height="1004" alt="A shop vendor behind a counter, with an emerald payment and diamond product displayed above.">
         <figcaption>In-game view: a shop vendor with the configured payment and product displayed.</figcaption>
       </figure>
+
+      <section class="section" id="videos" aria-labelledby="videos-title">
+        <div class="section-heading">
+          <p class="eyebrow">See it in action</p>
+          <h2 id="videos-title">From first setup to first sale.</h2>
+          <p>Take a closer look at how a shop is configured and how a player makes a purchase.</p>
+        </div>
+        <div class="media-grid">
+          <article class="media-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="ShopMod_02_Settings.png" aria-label="Video: setting up a ShopMod vendor">
+                <source src="ShopMod_Setup.mp4" type="video/mp4">
+                Your browser cannot play this video. <a href="ShopMod_Setup.mp4">Download the setup video</a>.
+              </video>
+            </div>
+            <div class="media-copy">
+              <span class="media-label">01 / Setup &middot; 52 sec</span>
+              <h3>Make the shop your own</h3>
+              <p>Place a vendor, choose the items, and set the trade amounts.</p>
+            </div>
+          </article>
+          <article class="media-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="ShopMod_01_Overview.png" aria-label="Video: purchasing an item from a ShopMod vendor">
+                <source src="ShopMod_Purchase.mp4" type="video/mp4">
+                Your browser cannot play this video. <a href="ShopMod_Purchase.mp4">Download the purchase video</a>.
+              </video>
+            </div>
+            <div class="media-copy">
+              <span class="media-label">02 / Purchase &middot; 13 sec</span>
+              <h3>A trade in action</h3>
+              <p>Visit a shop and interact with the vendor to buy an item.</p>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <section class="section" id="features" aria-labelledby="features-title">
         <div class="section-heading">
@@ -187,20 +296,41 @@
         </div>
         <div class="feature-grid">
           <article class="card">
+            <svg class="feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h28v17H6zM4 17l4-10h24l4 10M4 17c0 4 6 4 6 0 0 4 7 4 7 0 0 4 6 4 6 0 0 4 7 4 7 0 0 4 6 4 6 0M16 34v-9h8v9"/></svg>
             <span class="number">01 / PLACE</span>
             <h3>Set up a vendor</h3>
             <p>Place a shop vendor in the world and configure what the shop offers.</p>
           </article>
           <article class="card">
+            <svg class="feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h26M7 20h26M7 30h26"/><circle cx="15" cy="10" r="3" fill="#fff0e5"/><circle cx="26" cy="20" r="3" fill="#fff0e5"/><circle cx="13" cy="30" r="3" fill="#fff0e5"/></svg>
             <span class="number">02 / CONFIGURE</span>
             <h3>Define the trade</h3>
             <p>Choose the product, payment item, and their quantities. Both items are displayed beside the vendor.</p>
           </article>
           <article class="card">
+            <svg class="feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14h25m-6-6 6 6-6 6M33 26H8m6-6-6 6 6 6"/></svg>
             <span class="number">03 / PURCHASE</span>
             <h3>Welcome other players</h3>
             <p>Other players can interact with the vendor to purchase the configured product.</p>
           </article>
+        </div>
+      </section>
+
+      <section class="section" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-heading">
+          <p class="eyebrow">A closer look</p>
+          <h2 id="gallery-title">Little details, big possibilities.</h2>
+          <p>A look at the shop settings and the player's inventory in-game.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="ShopMod_02_Settings.png" width="2370" height="1040" loading="lazy" alt="Shop Settings screen with diamond selected as the item to sell and emerald as payment.">
+            <figcaption><strong>Setting the trade</strong>Choose what to sell, the payment item, and their quantities.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="ShopMod_03_Inventory.png" width="2375" height="1045" loading="lazy" alt="Player inventory with emeralds and a diamond visible in the hotbar.">
+            <figcaption><strong>In the player's inventory</strong>A closer look at the items used in the example trade.</figcaption>
+          </figure>
         </div>
       </section>
 
